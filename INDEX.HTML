@@ -127,7 +127,7 @@ showOrders();
 
 let msg = `Order:%0AName:${name}%0APhone:${phone}%0AAddress:${address}%0A`;
 cart.forEach(i => msg += `${i.name} (${i.qty}KG) - Rs ${i.price}%0A`);
-window.open('https://wa.me/923000000000?text=' + msg);
+window.open('https://wa.me/92334?text=' + msg);
 
 cart = [];
 updateCart();
@@ -149,3 +149,9 @@ showOrders();
 
 </body>
 </html>
+<div class="section">
+<h2>Orders Dashboard</h2>
+<div id="ordersList"></div>
+</div>
+
+
