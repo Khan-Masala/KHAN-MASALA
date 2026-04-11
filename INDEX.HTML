@@ -49,7 +49,9 @@ input {margin:5px; padding:8px; width:200px;}
 <h2>Admin Panel</h2>
 <input type="text" id="name" placeholder="Product Name">
 <input type="number" id="price" placeholder="Price">
-<input type="text" id="image" placeholder="Image URL (https://...)">
+<br>
+<input type="file" id="imageFile" accept="image/*">
+<br>
 <button class="btn" onclick="addProduct()">Add Product</button>
 </div>
 </div>
@@ -80,7 +82,7 @@ let div = document.createElement('div');
 div.className = 'card';
 
 div.innerHTML = `
-<img src="${p.image}" onerror="this.src='https://via.placeholder.com/200'">
+<img src="${p.image}">
 <h3>${p.name}</h3>
 <p>Rs ${p.price}</p>
 <button class="btn" onclick="addToCart('${p.name}',${p.price})">Add to Cart</button>
@@ -94,23 +96,25 @@ container.appendChild(div);
 function addProduct() {
 let name = document.getElementById('name').value;
 let price = document.getElementById('price').value;
-let image = document.getElementById('image').value;
+let file = document.getElementById('imageFile').files[0];
 
-if(name && price && image) {
-// Fix: ensure image link starts with http
-if(!image.startsWith('http')) {
-alert('Please enter valid image URL (https://...)');
-return;
-}
+if(name && price && file) {
+let reader = new FileReader();
+reader.onload = function(e) {
+let imageData = e.target.result;
 
-products.push({name, price, image});
+products.push({name, price, image: imageData});
 localStorage.setItem('products', JSON.stringify(products));
 displayProducts();
 
 // clear inputs
  document.getElementById('name').value = '';
  document.getElementById('price').value = '';
- document.getElementById('image').value = '';
+ document.getElementById('imageFile').value = '';
+};
+reader.readAsDataURL(file);
+} else {
+alert('Please fill all fields and select image');
 }
 }
 
@@ -147,7 +151,7 @@ message += item.name + ' - Rs ' + item.price + '%0A';
 });
 message += 'Total: Rs ' + document.getElementById('total').textContent;
 
-window.open('https://wa.me/923341733969?text=' + message);
+window.open('https://wa.me/923000000000?text=' + message);
 }
 </script>
 
