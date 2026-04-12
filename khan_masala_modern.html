@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khan Masala - Modern Store</title>
+<style>
+  :root {
+    --primary: #a30000;
+    --primary-dark: #6f0000;
+    --accent: #ffcc66;
+    --green: #22c55e;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --bg: #f8f5f1;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, #fff8f3 0%, #f7f7f7 100%);
+    color: var(--text);
+  }
+
+  a { text-decoration: none; }
+
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(111,0,0,0.92);
+    backdrop-filter: blur(10px);
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffb347, #ff7b54);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  }
+
+  .logo-area h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 0.2px;
+  }
+
+  .logo-area p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+  }
+
+  .menu-toggle {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .navbar {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .navbar a {
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .navbar a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: 0.3s ease;
+  }
+
+  .navbar a:hover::after { width: 100%; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #searchBox {
+    width: 220px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.14);
+    color: white;
+    border-radius: 999px;
+    outline: none;
+  }
+
+  #searchBox::placeholder { color: rgba(255,255,255,0.75); }
+
+  .header-btn, .btn, .delete-btn {
+    border: none;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+  }
+
+  .header-btn:hover, .btn:hover, .delete-btn:hover { transform: translateY(-1px); }
+
+  .header-btn {
+    padding: 11px 16px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #25D366, #179c47);
+  }
+
+  .hero {
+    max-width: 1280px;
+    margin: 22px auto 0;
+    padding: 0 20px;
+  }
+
+  .hero-card {
+    position: relative;
+    min-height: 360px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: #200;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+  }
+
+  .slider img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .slider img.active { opacity: 1; }
+
+  .hero-overlay {
+    position: relative;
+    z-index: 2;
+    min-height: 360px;
+    background: linear-gradient(90deg, rgba(40,0,0,0.82) 0%, rgba(40,0,0,0.48) 48%, rgba(40,0,0,0.15) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+  }
+
+  .hero-content {
+    max-width: 560px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    color: #ffe3b0;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .hero-content h2 {
+    margin: 0 0 12px;
+    font-size: 42px;
+    line-height: 1.08;
+  }
+
+  .hero-content p {
+    margin: 0 0 24px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 13px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ff9f43, #ff6b35);
+    color: white;
+  }
+
+  .btn-secondary {
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .main-wrapper {
+    max-width: 1280px;
+    margin: 26px auto 0;
+    padding: 0 20px 40px;
+  }
+
+  .top-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .strip-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .strip-box h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+  }
+
+  .strip-box p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: 1.7fr 0.7fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .products-wrap, .cart, .section {
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .products-header, .cart-header, .section-header {
+    padding: 22px 22px 0;
+  }
+
+  .products-header h2, .cart-header h2, .section-header h2 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  .products-header p, .cart-header p, .section-header p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .card {
+    background: linear-gradient(180deg, #ffffff 0%, #fff8f6 100%);
+    border: 1px solid #f1e4df;
+    padding: 14px;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 26px rgba(0,0,0,0.08);
+  }
+
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .card h3 {
+    margin: 14px 0 8px;
+    font-size: 19px;
+  }
+
+  .price-tag {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+
+  .card select,
+  input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    outline: none;
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 11px 14px;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: white;
+    font-weight: 700;
+  }
+
+  .cart {
+    position: sticky;
+    top: 98px;
+    padding-bottom: 18px;
+  }
+
+  #cartItems {
+    list-style: none;
+    padding: 18px 22px 0;
+    margin: 0;
+  }
+
+  #cartItems li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+  }
+
+  .cart-total {
+    padding: 18px 22px 0;
+    font-size: 22px;
+    color: var(--primary-dark);
+  }
+
+  .section {
+    margin-top: 24px;
+    padding: 0 0 22px;
+  }
+
+  .section-content {
+    padding: 20px 22px 0;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .order-box {
+    background: #fff8f6;
+    padding: 16px;
+    margin: 0 0 14px;
+    border-radius: 16px;
+    border: 1px solid #f0d7cf;
+  }
+
+  .order-box h4 { margin: 0 0 8px; }
+  .order-box p { margin: 6px 0; }
+
+  .delete-btn {
+    padding: 10px 14px;
+    color: white;
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+  }
+
+  .footer {
+    background: linear-gradient(135deg, #4b0000 0%, #7f0000 45%, #aa1a1a 100%);
+    color: white;
+    margin-top: 30px;
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 44px 20px 24px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 22px;
+  }
+
+  .footer-card h3, .footer-card h4 {
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+
+  .footer-card p,
+  .footer-card a,
+  .footer-card li {
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .footer-card a { display: inline-block; margin-bottom: 8px; }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-bottom {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  @media (max-width: 980px) {
+    .container,
+    .footer-grid,
+    .top-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .cart {
+      position: static;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner {
+      align-items: flex-start;
+    }
+
+    .menu-toggle { display: block; }
+
+    .navbar {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      margin-top: 8px;
+    }
+
+    .navbar.active { display: flex; }
+
+    .header-actions {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    #searchBox { width: 100%; }
+
+    .hero-overlay {
+      padding: 28px 22px;
+      min-height: 320px;
+    }
+
+    .hero-content h2 {
+      font-size: 31px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-badge">🍛</div>
+      <div class="logo-area">
+        <h1>Khan Masala</h1>
+        <p>Fresh, premium and authentic spice blends for every kitchen</p>
+      </div>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav class="navbar" id="navbar">
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#cart">Cart</a>
+      <a href="#orders">Orders</a>
+      <a href="#footer">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <input type="text" id="searchBox" placeholder="Search masala..." onkeyup="searchProduct()" />
+      <button class="header-btn" onclick="openWhatsApp()">WhatsApp</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <div class="slider">
+      <img src="https://images.unsplash.com/photo-1604908177522-0407b3c6c6d5?auto=format&fit=crop&w=1600&q=80" class="active" alt="Masala Banner 1" />
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1600&q=80" alt="Masala Banner 2" />
+      <img src="https://images.unsplash.com/photo-1615485290382-441e4d049477?auto=format&fit=crop&w=1600&q=80" alt="Masala Banner 3" />
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <span class="hero-tag">Authentic Taste • Fast Order • WhatsApp Support</span>
+        <h2>Bring restaurant-style biryani flavor to your home</h2>
+        <p>Explore premium masala products with easy ordering, a simple cart system, and direct WhatsApp checkout for faster customer service.</p>
+        <div class="hero-cta">
+          <a href="#products" class="btn-primary">Shop Now</a>
+          <a href="#footer" class="btn-secondary">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="main-wrapper">
+  <div class="top-strip">
+    <div class="strip-box">
+      <h3>Fresh Quality</h3>
+      <p>Premium masala blends prepared for strong aroma and rich taste.</p>
+    </div>
+    <div class="strip-box">
+      <h3>Quick Ordering</h3>
+      <p>Customers can place orders easily with cart and WhatsApp support.</p>
+    </div>
+    <div class="strip-box">
+      <h3>Trusted Service</h3>
+      <p>Add your own number, address and store timing for a complete business footer.</p>
+    </div>
+  </div>
+
+  <div class="container" id="products">
+    <section class="products-wrap">
+      <div class="products-header">
+        <h2>Our Products</h2>
+        <p>Choose quantity and add premium masala items to your cart.</p>
+      </div>
+      <div class="products" id="productsList"></div>
+    </section>
+
+    <aside class="cart" id="cart">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <p>Review selected items before placing your order.</p>
+      </div>
+      <ul id="cartItems"></ul>
+      <h3 class="cart-total">Total: Rs <span id="total">0</span></h3>
+    </aside>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>Customer Details</h2>
+      <p>Enter customer details to confirm the order on WhatsApp.</p>
+    </div>
+    <div class="section-content">
+      <div class="form-grid">
+        <input type="text" id="custName" placeholder="Customer Name" />
+        <input type="text" id="custPhone" placeholder="Phone Number" />
+        <input type="text" id="custAddress" placeholder="Full Address" />
+      </div>
+      <button class="btn" onclick="placeOrder()" style="max-width:240px; margin-top: 10px;">Place Order</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>Admin Panel</h2>
+      <p>Add new products with image and pricing.</p>
+    </div>
+    <div class="section-content">
+      <div class="form-grid">
+        <input type="text" id="name" placeholder="Product Name" />
+        <input type="number" id="price" placeholder="Price per KG" />
+        <input type="file" id="imageFile" />
+      </div>
+      <button class="btn" onclick="addProduct()" style="max-width:240px; margin-top: 10px;">Add Product</button>
+    </div>
+  </section>
+
+  <section class="section" id="orders">
+    <div class="section-header">
+      <h2>Orders Dashboard</h2>
+      <p>All placed orders will appear here.</p>
+    </div>
+    <div class="section-content">
+      <div id="ordersList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-card">
+        <h3>Khan Masala</h3>
+        <p>Your trusted online masala store for authentic taste, quality ingredients and easy customer ordering.</p>
+      </div>
+
+      <div class="footer-card">
+        <h4>Contact Info</h4>
+        <ul class="footer-list">
+          <li>📞 Phone: +92 334 1733969</li>
+          <li>💬 WhatsApp: +92 334 1733969</li>
+          <li>📧 Email: info@khanmasala.com</li>
+          <li>📍 Address: Add your shop address here</li>
+        </ul>
+      </div>
+
+      <div class="footer-card">
+        <h4>Quick Links</h4>
+        <a href="#">Home</a><br />
+        <a href="#products">Products</a><br />
+        <a href="#cart">Cart</a><br />
+        <a href="#orders">Orders</a>
+      </div>
+
+      <div class="footer-card">
+        <h4>Store Hours</h4>
+        <ul class="footer-list">
+          <li>Mon - Sat: 9:00 AM - 10:00 PM</li>
+          <li>Sunday: 11:00 AM - 8:00 PM</li>
+          <li>Fast WhatsApp response available</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Khan Masala. All rights reserved.</span>
+      <span>Designed for a modern online food and spice store.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let products = JSON.parse(localStorage.getItem('products')) || [];
+  let orders = JSON.parse(localStorage.getItem('orders')) || [];
+  let cart = [];
+
+  function displayProducts() {
+    const container = document.getElementById('productsList');
+    container.innerHTML = '';
+
+    products.forEach((p, index) => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <div class="price-tag">Rs ${p.price}/KG</div>
+        <select id="qty-${index}">
+          <option value="1">1 KG</option>
+          <option value="0.5">Half KG</option>
+          <option value="0.25">250g</option>
+        </select>
+        <button class="btn" onclick="addToCart(${index})">Add to Cart</button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function addProduct() {
+    const name = document.getElementById('name').value.trim();
+    const price = document.getElementById('price').value;
+    const file = document.getElementById('imageFile').files[0];
+
+    if (!name || !price || !file) {
+      alert('Please enter product name, price and select image!');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      products.push({ name, price, image: e.target.result });
+      localStorage.setItem('products', JSON.stringify(products));
+      displayProducts();
+
+      document.getElementById('name').value = '';
+      document.getElementById('price').value = '';
+      document.getElementById('imageFile').value = '';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function addToCart(index) {
+    const qty = parseFloat(document.getElementById(`qty-${index}`).value);
+    const p = products[index];
+    const total = Number(p.price) * qty;
+    cart.push({ name: p.name, qty, price: total });
+    updateCart();
+  }
+
+  function updateCart() {
+    const list = document.getElementById('cartItems');
+    list.innerHTML = '';
+    let total = 0;
+
+    cart.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = `${item.name} (${item.qty} KG) - Rs ${item.price}`;
+      list.appendChild(li);
+      total += item.price;
+    });
+
+    document.getElementById('total').innerText = total.toFixed(0);
+  }
+
+  function placeOrder() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+
+    if (!name || !phone || !address || cart.length === 0) {
+      alert('Please fill customer details and add products in cart!');
+      return;
+    }
+
+    const order = { name, phone, address, cart };
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    showOrders();
+
+    let msg = `Order:%0AName:${name}%0APhone:${phone}%0AAddress:${address}%0A`;
+    cart.forEach(i => msg += `${i.name} (${i.qty} KG) - Rs ${i.price}%0A`);
+    window.open('https://wa.me/923341733969?text=' + msg, '_blank');
+
+    cart = [];
+    updateCart();
+    document.getElementById('custName').value = '';
+    document.getElementById('custPhone').value = '';
+    document.getElementById('custAddress').value = '';
+  }
+
+  function showOrders() {
+    const list = document.getElementById('ordersList');
+    list.innerHTML = '';
+
+    orders.forEach((o, index) => {
+      const div = document.createElement('div');
+      div.className = 'order-box';
+      div.innerHTML = `
+        <h4>👤 ${o.name}</h4>
+        <p>📞 ${o.phone}</p>
+        <p>🏠 ${o.address}</p>
+        <p><b>🛒 Items:</b></p>
+        <ul>
+          ${o.cart.map(item => `<li>${item.name} (${item.qty} KG) - Rs ${item.price}</li>`).join('')}
+        </ul>
+        <button class="delete-btn" onclick="deleteOrder(${index})">Delete Order</button>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function deleteOrder(index) {
+    orders.splice(index, 1);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    showOrders();
+  }
+
+  function searchProduct() {
+    const input = document.getElementById('searchBox').value.toLowerCase();
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+      const title = card.querySelector('h3').innerText.toLowerCase();
+      card.style.display = title.includes(input) ? 'block' : 'none';
+    });
+  }
+
+  function openWhatsApp() {
+    window.open('https://wa.me/923341733969', '_blank');
+  }
+
+  function toggleMenu() {
+    document.getElementById('navbar').classList.toggle('active');
+  }
+
+  const slides = document.querySelectorAll('.slider img');
+  let currentSlide = 0;
+  if (slides.length > 0) {
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 3500);
+  }
+
+  displayProducts();
+  showOrders();
+</script>
+</body>
+</html>
